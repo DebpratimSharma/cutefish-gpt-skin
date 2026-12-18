@@ -1,0 +1,6 @@
+#!/bin/sh
+dir=$(dirname "$(readlink -f "$0")")
+if [ -r "$dir/auto/manage.py" ] && [ -r "$dir/auto/patch.py" ]; then
+  exec /usr/bin/python3 -IB "$dir/auto/manage.py" launch "$@"
+fi
+exec /usr/bin/chatgpt "$@"

@@ -1,0 +1,13 @@
+[Unit]
+Description=Refresh the local ChatGPT Cutefish patch after updates
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 3
+ExecStart=/usr/bin/python3 -IB %h/.local/share/chatgpt-cutefish/auto/manage.py watch
+Nice=10
+UMask=0077
+TimeoutStartSec=3min
+
+[Install]
+WantedBy=default.target

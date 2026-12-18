@@ -1,0 +1,13 @@
+[Unit]
+Description=Watch for installed ChatGPT package updates
+
+[Path]
+PathChanged=/usr/lib/chatgpt/ChatGPT
+PathChanged=/usr/lib/chatgpt/resources/app.asar
+PathChanged=/usr/lib/chatgpt/resources/webview.asar
+PathChanged=/usr/lib/chatgpt/resources/linux-package-metadata.json
+PathChanged=/var/lib/dpkg/info/chatgpt.md5sums
+Unit=chatgpt-cutefish.service
+
+[Install]
+WantedBy=default.target
